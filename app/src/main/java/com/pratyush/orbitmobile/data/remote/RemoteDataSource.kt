@@ -32,6 +32,17 @@ data class PairingResultData(
     val remoteLink: RemoteLinkPayload? = null
 )
 
+data class RemotePcStartResponse(
+    val status: String,
+    val sessionId: String,
+    val streamPort: Int,
+    val width: Int,
+    val height: Int,
+    val fps: Int,
+    val codec: String,
+    val hardwareAccelerated: Boolean
+)
+
 /**
  * Interface contract for remote LAN communication with ORBIT Windows companion.
  */
@@ -191,6 +202,19 @@ interface RemoteDataSource {
         authToken: String
     ): OrbitResult<List<com.pratyush.orbitmobile.domain.model.ReceivedRemoteFile>> =
         OrbitResult.Success(emptyList())
+
+    suspend fun startRemotePcSession(
+        host: String,
+        port: Int,
+        authToken: String,
+        quality: String = "balanced"
+    ): OrbitResult<RemotePcStartResponse> = OrbitResult.Error(UnsupportedOperationException("Not implemented"))
+
+    suspend fun stopRemotePcSession(
+        host: String,
+        port: Int,
+        authToken: String
+    ): OrbitResult<Unit> = OrbitResult.Success(Unit)
 }
 
 /**
@@ -217,6 +241,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("HTTP error $responseCode"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -252,6 +277,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Device info failed with code ${conn.responseCode}"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -446,6 +472,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Telemetry failed with code $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -507,6 +534,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Clipboard send failed with code $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -550,6 +578,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Clipboard sync state update failed: $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -597,6 +626,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to fetch clipboard history: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -614,6 +644,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
             conn.disconnect()
             OrbitResult.Success(Unit)
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -692,6 +723,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to fetch controls status: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -736,6 +768,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to scan Wi-Fi networks: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -773,6 +806,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Wi-Fi connect failed: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -798,6 +832,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Wi-Fi disconnect failed: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -837,6 +872,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Wi-Fi toggle failed: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -876,6 +912,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Bluetooth power toggle failed: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -921,6 +958,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to fetch Bluetooth devices: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -958,6 +996,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Bluetooth connect failed: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -997,6 +1036,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Bluetooth disconnect failed: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -1048,6 +1088,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to toggle microphone: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -1099,6 +1140,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to toggle camera: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -1147,6 +1189,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to set volume: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -1197,6 +1240,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to toggle volume mute: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -1257,6 +1301,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Reconnect failed with HTTP $responseCode: $responseBody"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -1295,6 +1340,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Fetch brightness failed: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -1344,6 +1390,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Set brightness failed: HTTP $code"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         }
     }
@@ -1572,6 +1619,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Trackpad input rejected by server with HTTP $responseCode"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         } finally {
             conn?.disconnect()
@@ -1603,6 +1651,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Trackpad release rejected with HTTP $responseCode"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         } finally {
             conn?.disconnect()
@@ -1713,6 +1762,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to fetch system stats: HTTP $responseCode"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         } finally {
             conn?.disconnect()
@@ -1757,6 +1807,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
             conn.outputStream.bufferedWriter(Charsets.UTF_8).use { it.write(payload.toString()) }
 
             val code = conn.responseCode
+            Log.d("RemotePc", "POST remotepc/start response code=$code")
             if (code in 200..299) {
                 OrbitResult.Success(Unit)
             } else {
@@ -1764,6 +1815,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to init transfer ($code): $errBody"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         } finally {
             conn?.disconnect()
@@ -1804,6 +1856,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
             }
 
             val code = conn.responseCode
+            Log.d("RemotePc", "POST remotepc/start response code=$code")
             if (code in 200..299) {
                 OrbitResult.Success(Unit)
             } else {
@@ -1811,6 +1864,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed chunk $chunkIndex ($code): $errBody"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         } finally {
             conn?.disconnect()
@@ -1845,6 +1899,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
             conn.outputStream.bufferedWriter(Charsets.UTF_8).use { it.write(payload.toString()) }
 
             val code = conn.responseCode
+            Log.d("RemotePc", "POST remotepc/start response code=$code")
             if (code in 200..299) {
                 OrbitResult.Success(Unit)
             } else {
@@ -1852,6 +1907,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed complete transfer ($code): $errBody"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         } finally {
             conn?.disconnect()
@@ -1884,12 +1940,14 @@ class DefaultRemoteDataSource : RemoteDataSource {
             conn.outputStream.bufferedWriter(Charsets.UTF_8).use { it.write(payload.toString()) }
 
             val code = conn.responseCode
+            Log.d("RemotePc", "POST remotepc/start response code=$code")
             if (code in 200..299) {
                 OrbitResult.Success(Unit)
             } else {
                 OrbitResult.Error(Exception("Failed cancel transfer ($code)"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         } finally {
             conn?.disconnect()
@@ -1913,6 +1971,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
             }
 
             val code = conn.responseCode
+            Log.d("RemotePc", "POST remotepc/start response code=$code")
             if (code in 200..299) {
                 val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
                 val array = org.json.JSONArray(body)
@@ -1935,6 +1994,7 @@ class DefaultRemoteDataSource : RemoteDataSource {
                 OrbitResult.Error(Exception("Failed to fetch received files ($code)"))
             }
         } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
             OrbitResult.Error(e)
         } finally {
             conn?.disconnect()
@@ -1954,5 +2014,89 @@ class DefaultRemoteDataSource : RemoteDataSource {
             windowsDeviceId = windowsDeviceId,
             sharedSecret = sharedSecret
         )
+    }
+
+    override suspend fun startRemotePcSession(
+        host: String,
+        port: Int,
+        authToken: String,
+        quality: String
+    ): OrbitResult<RemotePcStartResponse> = withContext(Dispatchers.IO) {
+        var conn: HttpURLConnection? = null
+        try {
+            val url = URL("http://$host:$port/api/mobile/remotepc/start")
+            Log.d("RemotePc", "POST $url (tokenLen=${authToken.length})")
+            conn = (url.openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                doOutput = true
+                useCaches = false
+                connectTimeout = 5000
+                readTimeout = 8000
+                setRequestProperty("Connection", "close")
+                setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                setRequestProperty("Authorization", "Bearer $authToken")
+                setRequestProperty("X-Orbit-Token", authToken)
+            }
+            val payload = JSONObject().apply {
+                put("quality", quality)
+            }
+            conn.outputStream.bufferedWriter(Charsets.UTF_8).use { it.write(payload.toString()) }
+
+            val code = conn.responseCode
+            Log.d("RemotePc", "POST remotepc/start response code=$code")
+            if (code in 200..299) {
+                val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                val json = JSONObject(body)
+                OrbitResult.Success(
+                    RemotePcStartResponse(
+                        status = json.optString("status", "started"),
+                        sessionId = json.optString("sessionId", ""),
+                        streamPort = json.optInt("streamPort", 8769),
+                        width = json.optInt("width", 1920),
+                        height = json.optInt("height", 1080),
+                        fps = json.optInt("fps", 30),
+                        codec = json.optString("codec", "video/avc"),
+                        hardwareAccelerated = json.optBoolean("hardwareAccelerated", true)
+                    )
+                )
+            } else {
+                val errBody = conn.errorStream?.bufferedReader()?.use { it.readText() } ?: ""
+                OrbitResult.Error(Exception("Failed to start Remote PC ($code): $errBody"))
+            }
+        } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
+            OrbitResult.Error(e)
+        } finally {
+            conn?.disconnect()
+        }
+    }
+
+    override suspend fun stopRemotePcSession(
+        host: String,
+        port: Int,
+        authToken: String
+    ): OrbitResult<Unit> = withContext(Dispatchers.IO) {
+        var conn: HttpURLConnection? = null
+        try {
+            val url = URL("http://$host:$port/api/mobile/remotepc/stop")
+            conn = (url.openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                doOutput = true
+                connectTimeout = 3000
+                readTimeout = 4000
+                setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                setRequestProperty("Authorization", "Bearer $authToken")
+                setRequestProperty("X-Orbit-Token", authToken)
+            }
+            conn.outputStream.bufferedWriter(Charsets.UTF_8).use { it.write("{}") }
+            val code = conn.responseCode
+            if (code in 200..299) OrbitResult.Success(Unit)
+            else OrbitResult.Error(Exception("Failed to stop Remote PC ($code)"))
+        } catch (e: Exception) {
+            Log.e("RemotePc", "POST remotepc/start failed: ${e.javaClass.simpleName}: ${e.message}")
+            OrbitResult.Error(e)
+        } finally {
+            conn?.disconnect()
+        }
     }
 }

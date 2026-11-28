@@ -31,6 +31,7 @@ sealed class AppRoute(
     data object SystemMonitor : AppRoute("system_monitor", "System Monitor", Icons.Outlined.MonitorHeart)
     data object AiChat : AppRoute("ai_chat", "AI Chat", Icons.Outlined.AutoAwesome)
     data object SendFiles : AppRoute("send_files", "Send Files", Icons.Outlined.FolderOpen)
+    data object RemotePc : AppRoute("remote_pc", "Remote PC", Icons.Outlined.TouchApp)
     data object Clipboard : AppRoute("clipboard", "Clipboard", Icons.Outlined.ContentPaste)
     data object Settings : AppRoute("settings", "Settings", Icons.Outlined.Settings)
     data object About : AppRoute("about", "About", Icons.Outlined.Info)

@@ -84,6 +84,12 @@ class ViewModelFactory(
                     fileTransferRepository = appContainer.fileTransferRepository
                 ) as T
             }
+            modelClass.isAssignableFrom(com.pratyush.orbitmobile.presentation.screens.remotepc.RemotePcViewModel::class.java) -> {
+                com.pratyush.orbitmobile.presentation.screens.remotepc.RemotePcViewModel(
+                    remoteDataSource = appContainer.remoteDataSource,
+                    connectionRepository = appContainer.connectionRepository
+                ) as T
+            }
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }
     }

@@ -116,7 +116,8 @@ fun AppNavigation(
             currentRoute != AppRoute.Trackpad.route &&
             currentRoute != AppRoute.SystemMonitor.route &&
             currentRoute != AppRoute.AiChat.route &&
-            currentRoute != AppRoute.SendFiles.route
+            currentRoute != AppRoute.SendFiles.route &&
+            currentRoute != AppRoute.RemotePc.route
 
     Box(
         modifier = modifier
@@ -159,6 +160,9 @@ fun AppNavigation(
                     },
                     onNavigateToSendFiles = {
                         navActions.navigateToSubScreen(AppRoute.SendFiles)
+                    },
+                    onNavigateToRemotePc = {
+                        navActions.navigateToSubScreen(AppRoute.RemotePc)
                     }
                 )
             }
@@ -201,6 +205,17 @@ fun AppNavigation(
                 val trackpadViewModel: com.pratyush.orbitmobile.presentation.screens.trackpad.TrackpadViewModel = viewModel(factory = viewModelFactory)
                 com.pratyush.orbitmobile.presentation.screens.trackpad.TrackpadScreen(
                     viewModel = trackpadViewModel,
+                    onNavigateBack = {
+                        navActions.navigateBack(AppRoute.Home)
+                    }
+                )
+            }
+
+            // Dedicated Remote PC Screen
+            composable(AppRoute.RemotePc.route) {
+                val remotePcViewModel: com.pratyush.orbitmobile.presentation.screens.remotepc.RemotePcViewModel = viewModel(factory = viewModelFactory)
+                com.pratyush.orbitmobile.presentation.screens.remotepc.RemotePcScreen(
+                    viewModel = remotePcViewModel,
                     onNavigateBack = {
                         navActions.navigateBack(AppRoute.Home)
                     }

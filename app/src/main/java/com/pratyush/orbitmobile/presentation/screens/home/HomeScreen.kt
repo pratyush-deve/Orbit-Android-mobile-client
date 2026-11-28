@@ -75,6 +75,7 @@ fun HomeScreen(
     onNavigateToSystemMonitor: () -> Unit = {},
     onNavigateToAiChat: () -> Unit = {},
     onNavigateToSendFiles: () -> Unit = {},
+    onNavigateToRemotePc: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -285,6 +286,13 @@ fun HomeScreen(
         item {
             SystemMonitorShortcutCard(
                 onOpenSystemMonitor = onNavigateToSystemMonitor
+            )
+        }
+
+        // 10. Feature Card 7: Remote PC (Slate / Sky blue)
+        item {
+            com.pratyush.orbitmobile.presentation.screens.home.components.RemotePcCard(
+                onOpenRemotePc = onNavigateToRemotePc
             )
         }
     }
