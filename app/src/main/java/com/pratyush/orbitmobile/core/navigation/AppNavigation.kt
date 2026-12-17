@@ -117,7 +117,8 @@ fun AppNavigation(
             currentRoute != AppRoute.SystemMonitor.route &&
             currentRoute != AppRoute.AiChat.route &&
             currentRoute != AppRoute.SendFiles.route &&
-            currentRoute != AppRoute.RemotePc.route
+            currentRoute != AppRoute.RemotePc.route &&
+            currentRoute != AppRoute.VoiceCommand.route
 
     Box(
         modifier = modifier
@@ -163,6 +164,9 @@ fun AppNavigation(
                     },
                     onNavigateToRemotePc = {
                         navActions.navigateToSubScreen(AppRoute.RemotePc)
+                    },
+                    onNavigateToVoiceCommand = {
+                        navActions.navigateToSubScreen(AppRoute.VoiceCommand)
                     }
                 )
             }
@@ -216,6 +220,17 @@ fun AppNavigation(
                 val remotePcViewModel: com.pratyush.orbitmobile.presentation.screens.remotepc.RemotePcViewModel = viewModel(factory = viewModelFactory)
                 com.pratyush.orbitmobile.presentation.screens.remotepc.RemotePcScreen(
                     viewModel = remotePcViewModel,
+                    onNavigateBack = {
+                        navActions.navigateBack(AppRoute.Home)
+                    }
+                )
+            }
+
+            // Dedicated Live Voice Command PC Screen
+            composable(AppRoute.VoiceCommand.route) {
+                val voiceViewModel: com.pratyush.orbitmobile.presentation.screens.voice.VoiceSessionViewModel = viewModel(factory = viewModelFactory)
+                com.pratyush.orbitmobile.presentation.screens.voice.VoiceCommandScreen(
+                    viewModel = voiceViewModel,
                     onNavigateBack = {
                         navActions.navigateBack(AppRoute.Home)
                     }

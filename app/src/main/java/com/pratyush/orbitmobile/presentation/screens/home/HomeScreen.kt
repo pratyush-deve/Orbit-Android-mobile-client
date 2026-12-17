@@ -58,6 +58,7 @@ import com.pratyush.orbitmobile.presentation.screens.home.components.FileAccessC
 import com.pratyush.orbitmobile.presentation.screens.home.components.RemoteControlsCard
 import com.pratyush.orbitmobile.presentation.screens.home.components.SystemMonitorShortcutCard
 import com.pratyush.orbitmobile.presentation.screens.home.components.TrackpadPointerCard
+import com.pratyush.orbitmobile.presentation.screens.home.components.VoiceCommandCard
 
 /**
  * Compact, polished remote-control Home Dashboard.
@@ -76,6 +77,7 @@ fun HomeScreen(
     onNavigateToAiChat: () -> Unit = {},
     onNavigateToSendFiles: () -> Unit = {},
     onNavigateToRemotePc: () -> Unit = {},
+    onNavigateToVoiceCommand: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -293,6 +295,13 @@ fun HomeScreen(
         item {
             com.pratyush.orbitmobile.presentation.screens.home.components.RemotePcCard(
                 onOpenRemotePc = onNavigateToRemotePc
+            )
+        }
+
+        // 11. Feature Card 8: Voice Command PC
+        item {
+            VoiceCommandCard(
+                onOpenVoiceCommand = onNavigateToVoiceCommand
             )
         }
     }

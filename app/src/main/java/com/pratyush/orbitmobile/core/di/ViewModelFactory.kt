@@ -90,6 +90,14 @@ class ViewModelFactory(
                     connectionRepository = appContainer.connectionRepository
                 ) as T
             }
+            modelClass.isAssignableFrom(com.pratyush.orbitmobile.presentation.screens.voice.VoiceSessionViewModel::class.java) -> {
+                com.pratyush.orbitmobile.presentation.screens.voice.VoiceSessionViewModel(
+                    connectionRepository = appContainer.connectionRepository,
+                    firebasePresenceManager = appContainer.firebasePresenceManager,
+                    remoteLinkStore = appContainer.remoteLinkStore,
+                    voiceSessionController = appContainer.voiceSessionController
+                ) as T
+            }
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }
     }

@@ -51,6 +51,7 @@ interface AppContainer {
     val fileTransferRepository: com.pratyush.orbitmobile.domain.repository.FileTransferRepository
     val settingsRepository: SettingsRepository
     val lanReceiver: com.pratyush.orbitmobile.data.remote.AndroidLanReceiver
+    val voiceSessionController: com.pratyush.orbitmobile.core.voice.VoiceSessionController
 
     val getDevicesUseCase: GetDevicesUseCase
     val removeDeviceUseCase: RemoveDeviceUseCase
@@ -261,5 +262,24 @@ class DefaultAppContainer(private val appContext: Context) : AppContainer {
 
     override val saveSettingsUseCase: SaveSettingsUseCase by lazy {
         SaveSettingsUseCase(settingsRepository)
+    }
+
+    override val voiceSessionController: com.pratyush.orbitmobile.core.voice.VoiceSessionController by lazy {
+        val voiceScope = kotlinx.coroutines.CoroutineScope(
+            kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate
+        )
+        val adapter = com.pratyush.orbitmobile.core.voice.AndroidSpeechRecognizerAdapter(appContext)
+        val recognitionManager = com.pratyush.orbitmobile.core.voice.VoiceRecognitionManager(
+            adapter = adapter,
+            scope = voiceScope
+        )
+        val lanTransport = com.pratyush.orbitmobile.core.voice.LanVoiceTransport(
+            connectionRepository = connectionRepository
+        )
+        com.pratyush.orbitmobile.core.voice.VoiceSessionController(
+            recognitionManager = recognitionManager,
+            lanTransport = lanTransport,
+            scope = voiceScope
+        )
     }
 }

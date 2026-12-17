@@ -96,7 +96,7 @@ class RemotePcViewModel(
     fun onSurfaceAvailable(surface: Surface) {
         activeSurface = surface
         val state = _uiState.value
-        if (!decoder.isConfiguredFor(state.width, state.height)) {
+        if (state.width >= 16 && state.height >= 16 && !decoder.isConfiguredFor(state.width, state.height)) {
             runCatching { decoder.configure(surface, state.width, state.height) }
         }
     }
@@ -305,6 +305,15 @@ class RemotePcViewModel(
                                 }
 
                                 override fun onVideoFrame(data: ByteArray, timestampHns: Long, isKeyFrame: Boolean) {
+                                    val currentSurface = activeSurface
+                                    val state = _uiState.value
+                                    if (currentSurface != null &&
+                                        state.width >= 16 &&
+                                        state.height >= 16 &&
+                                        !decoder.isConfiguredFor(state.width, state.height)
+                                    ) {
+                                        runCatching { decoder.configure(currentSurface, state.width, state.height) }
+                                    }
                                     decoder.queueFrame(data, timestampHns, isKeyFrame)
                                     frameCounter++
                                     val now = System.currentTimeMillis()

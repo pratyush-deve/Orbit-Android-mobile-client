@@ -12,6 +12,7 @@ import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
@@ -32,6 +33,7 @@ sealed class AppRoute(
     data object AiChat : AppRoute("ai_chat", "AI Chat", Icons.Outlined.AutoAwesome)
     data object SendFiles : AppRoute("send_files", "Send Files", Icons.Outlined.FolderOpen)
     data object RemotePc : AppRoute("remote_pc", "Remote PC", Icons.Outlined.TouchApp)
+    data object VoiceCommand : AppRoute("voice_command", "Voice Command PC", Icons.Rounded.RecordVoiceOver)
     data object Clipboard : AppRoute("clipboard", "Clipboard", Icons.Outlined.ContentPaste)
     data object Settings : AppRoute("settings", "Settings", Icons.Outlined.Settings)
     data object About : AppRoute("about", "About", Icons.Outlined.Info)
